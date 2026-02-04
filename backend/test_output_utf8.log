@@ -1,0 +1,506 @@
+python : INFO:app.agents.graph:Γ£à Main chatbot graph compiled successfully
+At line:1 char:32
++ ... ONIOENCODING='utf-8'; python -m tests.test_rag > test_output.log 2>&1
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:app.agents...ed successfully:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:app.rag.document_processor:[DOC] Loaded 1 pages from ai_ml_guide.txt
+INFO:app.rag.utils:[ADAPTIVE] Document: 1,117 chars ΓåÆ small (chunk=300, overlap=50, top_k=3)
+INFO:app.rag.document_processor:[DOC] Document size: 1117 chars
+INFO:app.rag.document_processor:[DOC] Using adaptive settings: chunk_size=300, overlap=50
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: nomic-ai/nomic-embed-text-v1.5
+WARNING:transformers_modules.nomic_hyphen_ai.nomic_hyphen_bert_hyphen_2048.7710840340a098cfb869c4f65e87cf2b1b70caca.mod
+eling_hf_nomic_bert:<All keys matched successfully>
+
+≡ƒº¬ RAG TESTING SUITE
+
+This will test:
+  Γ£ô Document processing & semantic chunking
+  Γ£ô Embedding generation
+  Γ£ô Vector similarity search
+  Γ£ô Thread isolation
+  Γ£ô RAG subgraph (retrieve ΓåÆ answer ΓåÆ grade)
+  Γ£ô Full agent integration
+  Γ£ô Edge cases & error handling
+
+
+≡ƒº╣ Pre-cleaning database (Force delete thread)...
+   Deleted 0 chunks for test-rag-complete
+======================================================================
+STEP 1: CREATING TEST DOCUMENTS
+======================================================================
+Γ£à Created: ai_ml_guide.txt (1117 chars)
+Γ£à Created: python_guide.txt (994 chars)
+Γ£à Created: company_policy.txt (1005 chars)
+
+======================================================================
+STEP 2: TESTING DOCUMENT PROCESSING
+======================================================================
+
+≡ƒôä Processing: ai_ml_guide.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[EMBEDDINGS] Loading model: nomic-ai/nomic-embed-text-v1.5
+[EMBEDDINGS] First load will download ~275MB (one-time)
+[EMBEDDINGS] This may take 10-30 seconds...
+[EMBEDDINGS] Γ£ô Model loaded successfully
+[EMBEDDINGS] Dimension: 768
+[EMBEDDINGS] Max tokens: 8192 (can handle long documents!)
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.18it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.18it/s]
+INFO:app.rag.document_processor:[DOC] Created 5 semantic chunks
+INFO:app.rag.document_processor:[CHUNK 0] ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE C...
+INFO:app.rag.document_processor:[CHUNK 1] Machine Learning Types
+Supervised learning uses la...
+INFO:app.rag.document_processor:[CHUNK 2] Reinforcement learning learns through trial and er...
+INFO:app.rag.document_processor:[CHUNK 3] Activation functions like ReLU and sigmoid introdu...
+INFO:app.rag.document_processor:[CHUNK 4] Chapter 4: Applications
+AI is used in healthcare f...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.39it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.39it/s]
+INFO:app.rag.document_processor:[DOC] Γ£ô Indexed 5 chunks for thread test-rag-complete
+INFO:app.rag.document_processor:[DOC] Loaded 1 pages from python_guide.txt
+INFO:app.rag.utils:[ADAPTIVE] Document: 994 chars ΓåÆ small (chunk=300, overlap=50, top_k=3)
+INFO:app.rag.document_processor:[DOC] Document size: 994 chars
+INFO:app.rag.document_processor:[DOC] Using adaptive settings: chunk_size=300, overlap=50
+Γ£à Indexed 5 chunks from 'ai_ml_guide.txt'
+
+≡ƒôä Processing: python_guide.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.26it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.26it/s]
+INFO:app.rag.document_processor:[DOC] Created 5 semantic chunks
+INFO:app.rag.document_processor:[CHUNK 0] PYTHON PROGRAMMING ESSENTIALS Section 1: Getting S...
+INFO:app.rag.document_processor:[CHUNK 1] Python emphasizes code readability with significan...
+INFO:app.rag.document_processor:[CHUNK 2] Lists are mutable, while tuples are immutable. Sec...
+INFO:app.rag.document_processor:[CHUNK 3] While loops continue until a condition is false. S...
+INFO:app.rag.document_processor:[CHUNK 4] Decorators modify function behavior. Section 5: Po...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.57it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.57it/s]
+INFO:app.rag.document_processor:[DOC] Γ£ô Indexed 5 chunks for thread test-rag-complete
+INFO:app.rag.document_processor:[DOC] Loaded 1 pages from company_policy.txt
+INFO:app.rag.utils:[ADAPTIVE] Document: 1,005 chars ΓåÆ small (chunk=300, overlap=50, top_k=3)
+INFO:app.rag.document_processor:[DOC] Document size: 1005 chars
+INFO:app.rag.document_processor:[DOC] Using adaptive settings: chunk_size=300, overlap=50
+Γ£à Indexed 5 chunks from 'python_guide.txt'
+
+≡ƒôä Processing: company_policy.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:01<00:00,  1.09s/it]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:01<00:00,  1.09s/it]
+INFO:app.rag.document_processor:[DOC] Created 4 semantic chunks
+INFO:app.rag.document_processor:[CHUNK 0] ACME CORPORATION EMPLOYEE HANDBOOK 1. Working Hour...
+INFO:app.rag.document_processor:[CHUNK 1] 2. Leave Policy
+Employees receive 20 days of paid ...
+INFO:app.rag.document_processor:[CHUNK 2] Dental and vision insurance are included. 401(k) r...
+INFO:app.rag.document_processor:[CHUNK 3] Internal mentorship program available. Tuition rei...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.98it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.98it/s]
+INFO:app.rag.document_processor:[DOC] Γ£ô Indexed 4 chunks for thread test-rag-complete
+Γ£à Indexed 4 chunks from 'company_policy.txt'
+
+≡ƒôè Total chunks indexed: 14
+
+≡ƒöì DEBUG: Dumping DB Chunks:
+   [0] ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE C...
+   [1] Machine Learning Types Supervised learning uses la...
+   [2] Reinforcement learning learns through trial and er...
+   [3] Activation functions like ReLU and sigmoid introdu...
+   [4] Chapter 4: Applications AI is used in healthcare f...
+   [5] PYTHON PROGRAMMING ESSENTIALS Section 1: Getting S...
+   [6] Python emphasizes code readability with significan...
+   [7] Lists are mutable, while tuples are immutable. Sec...
+   [8] While loops continue until a condition is false. S...
+   [9] Decorators modify function behavior. Section 5: Po...
+   [10] ACME CORPORATION EMPLOYEE HANDBOOK 1. Working Hour...
+   [11] 2. Leave Policy Employees receive 20 days of paid ...
+   [12] Dental and vision insurance are included. 401(k) r...
+   [13] Internal mentorship program available. Tuition rei...
+
+======================================================================
+STEP 3: TESTING SEMANTIC RETRIEVAL
+======================================================================
+
+≡ƒöì Query: 'What is machine learning?'
+   Expected source: ai_ml_guide.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.14it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.12it/s]
+≡ƒôÜ Retrieved 2 chunks:
+   1. Γ£à ai_ml_guide.txt (similarity: 0.768)
+      Preview: Machine Learning Types
+Supervised learning uses labeled training data. Unsupervised learning finds p...
+   2. ΓÜá∩╕Å python_guide.txt (similarity: 0.608)
+      Preview: Decorators modify function behavior. Section 5: Popular Libraries
+NumPy provides support for large a...
+Γ£à Correct document retrieved!
+
+≡ƒöì Query: 'What are Python data types?'
+   Expected source: python_guide.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.97it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.95it/s]
+≡ƒôÜ Retrieved 3 chunks:
+   1. Γ£à python_guide.txt (similarity: 0.862)
+      Preview: Python emphasizes code readability with significant indentation. Section 2: Data Types
+Basic types i...
+   2. Γ£à python_guide.txt (similarity: 0.699)
+      Preview: PYTHON PROGRAMMING ESSENTIALS Section 1: Getting Started
+Python is a high-level, interpreted program...
+   3. Γ£à python_guide.txt (similarity: 0.644)
+      Preview: Decorators modify function behavior. Section 5: Popular Libraries
+NumPy provides support for large a...
+Γ£à Correct document retrieved!
+
+≡ƒöì Query: 'How many vacation days do employees get?'
+   Expected source: company_policy.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.77it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.75it/s]
+≡ƒôÜ Retrieved 3 chunks:
+   1. Γ£à company_policy.txt (similarity: 0.820)
+      Preview: 2. Leave Policy
+Employees receive 20 days of paid vacation annually. Sick leave is 10 days per year....
+   2. Γ£à company_policy.txt (similarity: 0.632)
+      Preview: ACME CORPORATION EMPLOYEE HANDBOOK 1. Working Hours
+Standard working hours are 9 AM to 5 PM, Monday ...
+   3. Γ£à company_policy.txt (similarity: 0.539)
+      Preview: Dental and vision insurance are included. 401(k) retirement plan with 5% company match. Annual perfo...
+Γ£à Correct document retrieved!
+
+≡ƒöì Query: 'Tell me about neural networks'
+   Expected source: ai_ml_guide.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.90it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.88it/s]
+≡ƒôÜ Retrieved 2 chunks:
+   1. Γ£à ai_ml_guide.txt (similarity: 0.621)
+      Preview: Machine Learning Types
+Supervised learning uses labeled training data. Unsupervised learning finds p...
+   2. ΓÜá∩╕Å python_guide.txt (similarity: 0.556)
+      Preview: Decorators modify function behavior. Section 5: Popular Libraries
+NumPy provides support for large a...
+Γ£à Correct document retrieved!
+
+======================================================================
+STEP 4: TESTING RAG SUBGRAPH
+======================================================================
+
+≡ƒô¥ Test 1: What is supervised learning?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[RAG] Retrieving for thread=test-rag-complete
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.71it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.69it/s]
+Answer: I donΓÇÖt have enough information in the provided documents to answer this question....
+Grounded: True
+Retries: 0
+ΓÜá∩╕Å  Missing expected keywords
+
+≡ƒô¥ Test 2: What is the company's vacation policy?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[RAG] Retrieving for thread=test-rag-complete
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.08it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  4.08it/s]
+Answer: I donΓÇÖt have enough information in the provided documents to answer this question....
+Grounded: True
+Retries: 0
+ΓÜá∩╕Å  Missing expected keywords
+
+≡ƒô¥ Test 3: Who invented the telephone?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[RAG] Retrieving for thread=test-rag-complete
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.40it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  8.38it/s]
+INFO:app.rag.document_processor:[DOC] Loaded 1 pages from ai_ml_guide.txt
+INFO:app.rag.utils:[ADAPTIVE] Document: 1,117 chars ΓåÆ small (chunk=300, overlap=50, top_k=3)
+INFO:app.rag.document_processor:[DOC] Document size: 1117 chars
+INFO:app.rag.document_processor:[DOC] Using adaptive settings: chunk_size=300, overlap=50
+Answer: I donΓÇÖt have enough information in the provided documents to answer this question....
+Grounded: True
+Retries: 0
+ΓÜá∩╕Å  Should have said information not available
+
+======================================================================
+STEP 5: TESTING THREAD ISOLATION
+======================================================================
+
+≡ƒôñ Uploading ai_ml_guide.txt to test-thread-isolation-A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.16it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.16it/s]
+INFO:app.rag.document_processor:[DOC] Created 5 semantic chunks
+INFO:app.rag.document_processor:[CHUNK 0] ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE C...
+INFO:app.rag.document_processor:[CHUNK 1] Machine Learning Types
+Supervised learning uses la...
+INFO:app.rag.document_processor:[CHUNK 2] Reinforcement learning learns through trial and er...
+INFO:app.rag.document_processor:[CHUNK 3] Activation functions like ReLU and sigmoid introdu...
+INFO:app.rag.document_processor:[CHUNK 4] Chapter 4: Applications
+AI is used in healthcare f...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.39it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  1.39it/s]
+INFO:app.rag.document_processor:[DOC] Γ£ô Indexed 5 chunks for thread test-thread-isolation-A
+
+≡ƒöì Querying test-thread-isolation-A about machine learning...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.84it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  6.83it/s]
+INFO:app.rag.retriever:[RETRIEVER] Top 3 candidates:
+INFO:app.rag.retriever:   (0.889) ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE Chapter 1: Introduction to AI 
+Artificial Intelligen...
+INFO:app.rag.retriever:   (0.889) ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE Chapter 1: Introduction to AI 
+Artificial Intelligen...
+INFO:app.rag.retriever:   (0.889) ARTIFICIAL INTELLIGENCE & MACHINE LEARNING GUIDE Chapter 1: Introduction to AI 
+Artificial Intelligen...
+INFO:app.agents:[AGENT] Sync run | thread=test-rag-complete | query=What is deep learning according to my documents?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[INTENT] Γ£à Classified as: document_rag
+INFO:app.agents.graph:[ROUTER] Intent classified as: document_rag
+INFO:app.agents.nodes:[PLANNING] Intent=document_rag | Query=What is deep learning according to my documents?...
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[PLANNING] Raw response: {
+  "plan": [
+    {
+      "tool": "rag_subgraph",
+      "args": {"query": "What is deep learning according to my documents?"}
+    }
+  ]
+}
+INFO:app.agents.nodes:[PLANNING] Generated 1 steps
+INFO:app.agents.nodes:[TOOL] Executing step 1/1
+INFO:app.agents.nodes:[TOOL] Running: rag_subgraph with args={'query': 'What is deep learning according to my 
+documents?'}
+≡ƒöì Querying test-thread-isolation-B about machine learning...
+Γ£à Thread isolation working correctly!
+   Thread A: 3 results
+   Thread B: 0 results (expected 0)
+
+======================================================================
+STEP 6: TESTING FULL AGENT WITH RAG
+======================================================================
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+≡ƒæñ User: What is deep learning according to my documents?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[RAG] Retrieving for thread=test-rag-complete
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.43it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  7.41it/s]
+INFO:app.agents.nodes:[TOOL] RAG result: I donΓÇÖt have enough information in the provided documents to answer this 
+question....
+INFO:app.agents.nodes:[FINAL] Generating final response
+INFO:app.agents.nodes:[FINAL] Synthesizing 1 tool results
+INFO:app.agents.nodes:[FINAL] Intent: document_rag, Tools used: ['rag_subgraph']
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[FINAL] Γ£à Synthesized response (284 chars)
+INFO:app.agents:[AGENT] Sync run | thread=test-rag-complete | query=How many days of sick leave do employees get?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[INTENT] Γ£à Classified as: financial_guidance
+INFO:app.agents.graph:[ROUTER] Intent classified as: financial_guidance
+INFO:app.agents.nodes:[PLANNING] Intent=financial_guidance | Query=How many days of sick leave do employees get?...
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[PLANNING] Raw response: {
+  "plan": [
+    {
+      "tool": "financial_education",
+      "args": {
+        "input": "How many days of sick leave do employees get?"
+      }
+    }
+  ]
+}
+INFO:app.agents.nodes:[PLANNING] Generated 1 steps
+INFO:app.agents.nodes:[TOOL] Executing step 1/1
+INFO:app.agents.nodes:[TOOL] Running: financial_education with args={'input': 'How many days of sick leave do 
+employees get?'}
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[TOOL] Tool result: **Sick Leave and Financial Planning: Understanding Your Benefits**
+
+The question of how many days of...
+INFO:app.agents.nodes:[FINAL] Generating final response
+INFO:app.agents.nodes:[FINAL] Synthesizing 1 tool results
+INFO:app.agents.nodes:[FINAL] Intent: financial_guidance, Tools used: ['financial_education']
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[FINAL] Γ£à Synthesized response (1490 chars)
+INFO:app.agents:[AGENT] Sync run | thread=test-rag-complete | query=What libraries does Python use for data science?
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[INTENT] Γ£à Classified as: generative
+INFO:app.agents.graph:[ROUTER] Intent classified as: generative
+INFO:app.agents.nodes:[PLANNING] Intent=generative | Query=What libraries does Python use for data science?...
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[PLANNING] Raw response: {
+  "plan": [
+    {
+      "tool": "direct_llm",
+      "args": {
+        "query": "What libraries does Python use for data science?"
+      }
+    }
+  ]
+}
+INFO:app.agents.nodes:[PLANNING] Generated 1 steps
+INFO:app.agents.nodes:[TOOL] Executing step 1/1
+INFO:app.agents.nodes:[TOOL] Running: direct_llm with args={'query': 'What libraries does Python use for data 
+science?'}
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[TOOL] LLM result: Python has a wide range of libraries that are commonly used for data science 
+tasks. Here are some of...
+INFO:app.agents.nodes:[FINAL] Generating final response
+INFO:app.agents.nodes:[FINAL] Synthesizing 1 tool results
+INFO:app.agents.nodes:[FINAL] Intent: generative, Tools used: ['direct_llm']
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+INFO:groq._base_client:Retrying request to /openai/v1/chat/completions in 13.000000 seconds
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.nodes:[FINAL] Γ£à Synthesized response (2624 chars)
+≡ƒñû Assistant:
+I don't have enough information in the provided documents to answer your question about deep learning. It seems that the documents don't contain any relevant information on this topic. If you'd like to provide more context or details, I'd be happy to try and help you find the answer.
+
+≡ƒôè Intent: document_rag
+≡ƒôï Plan: [{'tool': 'rag_subgraph', 'args': {'query': 'What is deep learning according to my documents?'}}]
+Γ£à Used RAG subgraph
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+≡ƒæñ User: How many days of sick leave do employees get?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[FINANCIAL EDUCATION] Generating advice for: How many days of sick leave do employees get?...
+≡ƒñû Assistant:
+So, you're wondering how many days of sick leave employees typically get. Well, it really depends on the employer, location, and type of employment. In the US, it's common for employees to receive 5-15 paid sick days per year, while in India, the Employee State Insurance (ESI) Act mandates a minimum of 12 working days of paid sick leave for employees earning up to Γé╣21,000 per month.
+
+It's essential to check your employee handbook or HR representative to understand your company's policy. Some employers might offer more generous sick leave policies, while others might have stricter rules. It's also worth noting that paid time off (PTO) often includes a combination of vacation days, sick leave, and other paid time off days that employees can use as needed.
+
+To prepare for sick leave, consider building an emergency fund to cover 3-6 months of living expenses, including medical bills and lost income. You might also want to review your company's PTO policy and budget accordingly. Remember, it's always a good idea to prioritize high-yield savings accounts or fixed deposits for easy access to funds.
+
+**Disclaimer:** This is general educational information only, not personalized financial advice. Please consult a licensed financial advisor for decisions specific to your situation.
+
+**Additional Resources:**
+- For Indian markets: MoneyControl, ET Money, Groww
+- For US markets: Investopedia, The Motley Fool, Bogleheads
+- For stock prices: Yahoo Finance, Google Finance, NSE/BSE
+
+≡ƒôè Intent: financial_guidance
+≡ƒôï Plan: [{'tool': 'financial_education', 'args': {'input': 'How many days of sick leave do employees get?'}}]
+ΓÜá∩╕Å  Intent should be 'document_rag'
+ΓÜá∩╕Å  Did not use RAG subgraph
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+≡ƒæñ User: What libraries does Python use for data science?
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+≡ƒñû Assistant:
+Python has a wide range of libraries that are commonly used for data science tasks. Here are some of the most popular ones:
+
+1. **NumPy**: This library provides support for large, multi-dimensional arrays and matrices, along with a large collection of high-level mathematical functions to operate on these arrays.
+
+2. **Pandas**: This library provides data structures and functions to efficiently handle structured data, including tabular data such as spreadsheets and SQL tables.
+
+3. **Matplotlib** and **Seaborn**: These libraries are used for creating static, animated, and interactive visualizations in Python. Matplotlib is a more general-purpose plotting library, while Seaborn is built on top of Matplotlib and provides a high-level interface for drawing attractive and informative statistical graphics.
+
+4. **Scikit-learn**: This library provides a wide range of algorithms for machine learning tasks, including classification, regression, clustering, and more.
+
+5. **Scipy**: This library provides functions for scientific and engineering applications, including signal processing, linear algebra, optimization, statistics, and more.
+
+6. **Statsmodels**: This library provides statistical models and techniques for data analysis, including regression, time series analysis, and hypothesis testing.
+
+7. **Plotly**: This library provides interactive, web-based visualizations that can be used to create a wide range of plots, including line plots, scatter plots, bar charts, and more.
+
+8. **Bokeh**: This library provides another set of tools for creating interactive visualizations in Python.
+
+9. **TensorFlow** and **Keras**: These libraries are used for deep learning tasks, including neural networks and natural language processing.
+
+10. **OpenCV**: This library provides functions for computer vision tasks, including image and video processing, feature detection, and object recognition.
+
+11. **Scrapy**: This library provides a framework for web scraping and data extraction.
+
+12. **BeautifulSoup**: This library provides a way to parse and navigate HTML and XML documents.
+
+13. **NLTK** and **spaCy**: These libraries are used for natural language processing tasks, including text processing, tokenization, and sentiment analysis.
+
+14. **Gensim**: This library provides tools for topic modeling and document similarity analysis.
+
+15. **Dask**: This library provides a parallel computing library that can be used to scale up data science tasks to larger-than-memory datasets.
+
+These libraries are widely used in the data science community and can be used together to perform a wide range of data science tasks.
+
+≡ƒôè Intent: generative
+≡ƒôï Plan: [{'tool': 'direct_llm', 'args': {'query': 'What libraries does Python use for data science?'}}]
+ΓÜá∩╕Å  Intent should be 'document_rag'
+ΓÜá∩╕Å  Did not use RAG subgraph
+
+======================================================================
+STEP 7: TESTING EDGE CASES
+======================================================================
+
+1∩╕ÅΓâú Query outside document scope...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.54it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  9.52it/s]
+   Results: 3 (should be 0 or low similarity)
+
+2∩╕ÅΓâú Empty query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00, 10.64it/s]
+   Results: 3
+
+3∩╕ÅΓâú Very long query...
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  2.28it/s]
+Batches: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 1/1 [00:00<00:00,  2.28it/s]
+   Results: 2
+
+Γ£à Edge cases handled
+
+======================================================================
+TEST SUMMARY
+======================================================================
+Γ£à PASSED - Document Processing
+Γ£à PASSED - Semantic Retrieval
+Γ¥î FAILED - RAG Subgraph
+Γ£à PASSED - Thread Isolation
+Γ¥î FAILED - Full Agent Integration
+Γ¥î FAILED - Edge Cases
+
+======================================================================
+ΓÜá∩╕Å  SOME TESTS FAILED - Review output above
+======================================================================
+
+======================================================================
+CLEANUP
+======================================================================
+≡ƒùæ∩╕Å  ai_ml_guide.txt: Deleted 5 chunks
+≡ƒùæ∩╕Å  python_guide.txt: Deleted 5 chunks
+≡ƒùæ∩╕Å  company_policy.txt: Deleted 4 chunks
+≡ƒùæ∩╕Å  Deleted temp file: C:\Users\TUFGAM~1\AppData\Local\Temp\tmptxd_ho8r.txt
+≡ƒùæ∩╕Å  Deleted temp file: C:\Users\TUFGAM~1\AppData\Local\Temp\tmphbn02s5e.txt
+≡ƒùæ∩╕Å  Deleted temp file: C:\Users\TUFGAM~1\AppData\Local\Temp\tmpth_6ywrl.txt
