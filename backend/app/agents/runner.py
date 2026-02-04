@@ -33,7 +33,7 @@ async def run_chatbot(
         "final_response": None,
     }
 
-    result = chatbot_graph.invoke(state)
+    result = await chatbot_graph.ainvoke(state)
 
     return {
         "final_response": result["final_response"],

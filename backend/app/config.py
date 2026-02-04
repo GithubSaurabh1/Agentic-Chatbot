@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     )
     """PostgreSQL connection string with pgvector support"""
     
+    MAX_DB_CONNECTIONS: int = int(os.getenv("MAX_DB_CONNECTIONS", "20"))
+    """Maximum number of connections in the database pool"""
+    
     # ═══════════════════════════════════════════════════════════════
     # LLM PROVIDER SELECTION
     # ═══════════════════════════════════════════════════════════════

@@ -7,6 +7,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException, status, Form
 from typing import List
 import os
 import logging
+import re
 from pathlib import Path
 
 from app.config import settings
@@ -20,6 +21,13 @@ from app.models.document import (
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
+
+
+def sanitize_filename(filename: str) -> str:
+    """Sanitize filename to prevent path traversal."""
+    name = os.path.basename(filename)
+    name = re.sub(r'[^a-zA-Z0-9._-]', '_', name)
+    return name
 
 
 @router.post("/upload", response_model=DocumentUploadResponse)
@@ -39,10 +47,10 @@ async def upload_document(
         # 1. Validation
         # ─────────────────────────────────────────────
         
-        if not thread_id:
+        if not thread_id or not re.match(r'^[a-zA-Z0-9_-]+$', thread_id):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="thread_id is required"
+                detail="Valid thread_id is required"
             )
         
         if not file.filename:
@@ -51,8 +59,10 @@ async def upload_document(
                 detail="Uploaded file must have a filename",
             )
         
+        safe_filename = sanitize_filename(file.filename)
+        
         # Check file extension
-        file_ext = Path(file.filename).suffix.lower()
+        file_ext = Path(safe_filename).suffix.lower()
         if file_ext not in settings.ALLOWED_EXTENSIONS:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -71,7 +81,7 @@ async def upload_document(
             )
         
         logger.info(
-            f"[UPLOAD] Received {file.filename} "
+            f"[UPLOAD] Received {safe_filename} "
             f"({file_size:,} bytes) for thread {thread_id}"
         )
         
@@ -81,7 +91,7 @@ async def upload_document(
         
         file_path = os.path.join(
             settings.UPLOAD_DIR,
-            f"{thread_id}_{file.filename}"
+            f"{thread_id}_{safe_filename}"
         )
         
         with open(file_path, "wb") as f:
@@ -96,7 +106,7 @@ async def upload_document(
         success, message = load_document(
             file_path=file_path,
             thread_id=thread_id,
-            doc_name=file.filename
+            doc_name=safe_filename
         )
         
         if not success:
@@ -113,11 +123,11 @@ async def upload_document(
         chunk_match = re.search(r'(\d+)\s+chunks', message)
         chunks = int(chunk_match.group(1)) if chunk_match else 0
         
-        logger.info(f"[UPLOAD] ✓ Processed: {file.filename} ({chunks} chunks)")
+        logger.info(f"[UPLOAD] ✓ Processed: {safe_filename} ({chunks} chunks)")
         
         return DocumentUploadResponse(
             message=message,
-            filename=file.filename,
+            filename=safe_filename,
             thread_id=thread_id,
             chunks=chunks,
             file_size=file_size,
@@ -138,6 +148,12 @@ async def upload_document(
 @router.get("/list/{thread_id}", response_model=DocumentListResponse)
 async def list_documents(thread_id: str):
     """Get all documents for a thread."""
+    
+    if not re.match(r'^[a-zA-Z0-9_-]+$', thread_id):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid thread_id"
+        )
     
     try:
         with get_db() as conn:
@@ -175,8 +191,16 @@ async def list_documents(thread_id: str):
 async def delete_doc(thread_id: str, doc_name: str):
     """Delete a document from a thread."""
     
+    if not re.match(r'^[a-zA-Z0-9_-]+$', thread_id):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid thread_id"
+        )
+    
+    safe_doc_name = sanitize_filename(doc_name)
+    
     try:
-        success, message = delete_document(thread_id, doc_name)
+        success, message = delete_document(thread_id, safe_doc_name)
         
         if not success:
             raise HTTPException(
@@ -187,7 +211,7 @@ async def delete_doc(thread_id: str, doc_name: str):
         # Try to delete physical file
         file_path = os.path.join(
             settings.UPLOAD_DIR,
-            f"{thread_id}_{doc_name}"
+            f"{thread_id}_{safe_doc_name}"
         )
         if os.path.exists(file_path):
             os.unlink(file_path)

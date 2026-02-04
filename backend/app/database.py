@@ -15,6 +15,7 @@ Prerequisites:
 
 import psycopg2
 from psycopg2.extras import Json, RealDictCursor
+from psycopg2.pool import ThreadedConnectionPool
 from contextlib import contextmanager
 import sys
 import os
@@ -29,31 +30,39 @@ from app.config import settings
 # CONNECTION MANAGEMENT
 # ═══════════════════════════════════════════════════════════════════
 
-def get_connection():
-    """
-    Create a new database connection.
-    """
-    return psycopg2.connect(settings.DATABASE_URL)
+# Global connection pool
+_pool = None
 
+def get_pool():
+    """Get or create the connection pool."""
+    global _pool
+    if _pool is None:
+        print("[DB] Initializing connection pool...")
+        _pool = ThreadedConnectionPool(
+            minconn=1,
+            maxconn=settings.MAX_DB_CONNECTIONS if hasattr(settings, 'MAX_DB_CONNECTIONS') else 20,
+            dsn=settings.DATABASE_URL
+        )
+    return _pool
 
 @contextmanager
 def get_db():
     """
-    Context manager for database connections.
-    Automatically closes connection when done.
+    Context manager for database connections using a pool.
     """
-    conn = get_connection()
+    pool = get_pool()
+    conn = pool.getconn()
     try:
         yield conn
     finally:
-        conn.close()
+        pool.putconn(conn)
 
 
 # ═══════════════════════════════════════════════════════════════════
 # DATABASE INITIALIZATION
 # ═══════════════════════════════════════════════════════════════════
 
-def init_database():
+def init_db():
     """
     Initialize database schema and pgvector extension.
     Run ONCE during setup.
@@ -293,7 +302,7 @@ if __name__ == "__main__":
         print(f"✗ Connection failed: {e}")
         exit(1)
 
-    init_database()
+    init_db()
     print("\n✓ Database ready!")
 
 

@@ -35,7 +35,7 @@ class ChatCache:
         Example:
         message: "What is 2+2?"
         thread_id: "abc-123"
-        → key: "chat:thread_abc-123:hash_a1b2c3"
+        → key: "chat:thread_abc-123:hash_..."
         """
         # Normalize message (lowercase, strip spaces)
         normalized = message.lower().strip()
@@ -44,7 +44,7 @@ class ChatCache:
         content = f"{thread_id}:{normalized}"
         hash_obj = hashlib.md5(content.encode())
         
-        return f"chat:thread_{thread_id[:8]}:{hash_obj.hexdigest()[:8]}"
+        return f"chat:thread_{thread_id}:{hash_obj.hexdigest()}"
     
     def get(self, message: str, thread_id: str) -> Optional[dict]:
         """
@@ -108,15 +108,16 @@ class ChatCache:
         - User uploads a new document to the thread
         - Thread settings change
         """
+        thread_prefix = f"thread_{thread_id}"
         keys_to_remove = [
             key for key in self.cache.keys()
-            if f"thread_{thread_id[:8]}" in key
+            if thread_prefix in key
         ]
         
         for key in keys_to_remove:
             del self.cache[key]
         
-        logger.info(f"[CACHE] Invalidated {len(keys_to_remove)} entries for thread {thread_id[:8]}")
+        logger.info(f"[CACHE] Invalidated {len(keys_to_remove)} entries for thread {thread_id}")
     
     def clear(self):
         """Clear all cache."""

@@ -1,12 +1,13 @@
 from langchain_core.messages import HumanMessage, AIMessage
-from app.agents.main_graph import chatbot_graph
+from app.agents.graph import chatbot_graph
 from app.agents.state import ChatState
 from app.agents.events import AgentEvent
 from app.agents.streaming import StreamingCallbackHandler
+from app.agents.cancellation import CancellationToken
 from app.llm import get_llm
 
 
-def stream_chatbot(
+async def stream_chatbot(
     *,
     user_message: str,
     thread_id: str,
@@ -27,6 +28,7 @@ def stream_chatbot(
 
     llm = get_llm(streaming=True)
     handler = StreamingCallbackHandler(events)
+    cancel_token = CancellationToken()
 
     state: ChatState = {
         "thread_id": thread_id,
@@ -45,12 +47,12 @@ def stream_chatbot(
         "events": events,
         "llm": llm,
         "callbacks": [handler],
-        "cancel_token": CancellationToken(),
+        "cancel_token": cancel_token,
     }
 
     # 🔁 Stream graph execution
     try:
-        for update in chatbot_graph.stream(state):
+        async for update in chatbot_graph.astream(state):
             if cancel_token.is_cancelled():
                 events.append({
                     "type": "error",

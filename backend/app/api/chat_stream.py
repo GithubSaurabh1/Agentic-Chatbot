@@ -29,15 +29,15 @@ async def chat_stream(request: Request, payload: ChatRequest):
             for m in messages
         ]
 
-        def event_generator():
+        async def event_generator():
             try:
-                for event in stream_chatbot(
+                async for event in stream_chatbot(
                     user_message=payload.message,
                     thread_id=thread_id,
                     chat_history=chat_history,
                 ):
                     # 🚨 Detect client disconnect
-                    if request.is_disconnected():
+                    if await request.is_disconnected():
                         logger.info("[STREAM] Client disconnected — cancelling agent")
                         break
 

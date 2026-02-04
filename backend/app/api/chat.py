@@ -115,6 +115,7 @@ async def chat(request: ChatRequest):
         # 5. Save Assistant Response
         # ─────────────────────────────────────────────
         
+        execution_time = round(time.time() - start_time, 2)
         save_message(
             conversation_id=thread_id,
             role="assistant",
@@ -123,22 +124,16 @@ async def chat(request: ChatRequest):
                 "intent": result.get("intent"),
                 "plan": result.get("plan"),
                 "tool_metrics": result.get("tool_metrics"),
-                "execution_time": round(time.time() - start_time, 2),
+                "execution_time": execution_time,
                 "cached": False
             }
         )
         
         # ─────────────────────────────────────────────
-        # 6. Build Response
+        # 6. Build Response Object
         # ─────────────────────────────────────────────
         
-        logger.info(
-            f"[CHAT] ✓ Response sent | "
-            f"intent={result.get('intent')} | "
-            f"time={time.time() - start_time:.2f}s"
-        )
-        
-        return ChatResponse(
+        response_data = ChatResponse(
             response=response_text,
             thread_id=thread_id,
             intent=result.get("intent"),
@@ -148,13 +143,13 @@ async def chat(request: ChatRequest):
                     step.get("tool") 
                     for step in result.get("plan", [])
                 ],
-                "execution_time": round(time.time() - start_time, 2),
+                "execution_time": execution_time,
                 "cached": False
             }
         )
 
         # ─────────────────────────────────────────────
-        # Cache Response
+        # 7. Cache Response
         # ─────────────────────────────────────────────
         
         cacheable_intents = [
@@ -166,7 +161,7 @@ async def chat(request: ChatRequest):
             chat_cache.set(
                 message=request.message,
                 thread_id=thread_id,
-                response_data=response_data,
+                response_data=response_data.model_dump(),
                 ttl=300  # 5 minutes
             )
             logger.info("[CHAT] Response cached for future requests")
@@ -176,15 +171,13 @@ async def chat(request: ChatRequest):
                 f"is non-deterministic)"
             )
         
-        # ─────────────────────────────────────────────
-        # Log Response
-        # ─────────────────────────────────────────────
-        
         logger.info(
             f"[CHAT] ✓ Response sent | "
             f"intent={result.get('intent')} | "
             f"time={execution_time:.2f}s"
         )
+        
+        return response_data
     
     except HTTPException:
         raise
